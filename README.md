@@ -3,7 +3,7 @@
 
 This repository contains all scripts required to reproduce findings in the following manuscript:
 
->  Aghaeeyan A., Goel T., Roswell M., Weitz J.S., Dushoff J. On the Distribution of Expected Case Reproductive Number in Compartmental Disease Models
+>  Aghaeeyan A., Goel T., Roswell M., Weitz J.S., Dushoff J. On the Distribution of Expected Case Reproductive Number in Compartmental Disease Models. https://doi.org/10.64898/2026.11.20.26368602
 
 
 ## Recreating analysis:
