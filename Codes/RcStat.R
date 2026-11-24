@@ -328,11 +328,11 @@ sim <- function(kpa = 0, B0=1,  cars = 1, finTime=365,
     , times=timePoints
     , parms=list(omega=omega, B0=B0, alpha = alpha,  cars = cars,
                  kpa = kpa, sigma=sigma)
-    ,rtol = 1e-10
-    ,atol = 1e-12
+    ,rtol = 1e-13
+    ,atol = 1e-15
   ))
-  sim <- sim[sim$time >=t0,]
-  return(within(sim, {
+  
+  sim <- within(sim, {
     if (cars>1){
       y <- rowSums(as.data.frame(mget(paste0("y", 1:cars))))
     }
@@ -344,7 +344,8 @@ sim <- function(kpa = 0, B0=1,  cars = 1, finTime=365,
     mid_time <- c(NA, (head(time, -1) + tail(time, -1)) / 2)
     Ri <- B0*exp(alpha*sin(omega*time))*x^(kpa + 1)
     
-  }))
+  })
+ return(sim[sim$time >=(t0 - timeStep/2),])
 }
 
 cohortStatsRcPlot <- function(kpa = 0

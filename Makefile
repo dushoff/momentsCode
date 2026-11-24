@@ -48,7 +48,6 @@ Codes/ErlangMom.Rout: Codes/ErlangMom.R slow/ErlangMomentsSim.rda
 	$(pipeR)
 Codes/DHRMom.Rout: Codes/DHRMom.R slow/MomentsSimGenDHR.rda
 	$(pipeR)
-
 figs/ExpMoments.Rout:  Codes/MomentsPlot.R Codes/plotStyle.R  Codes/ExpMom.rda
 	$(pipeR)
 figs/ErlangMoments.Rout: Codes/MomentsPlot.R Codes/plotStyle.R Codes/ErlangMom.rda
@@ -56,6 +55,11 @@ figs/ErlangMoments.Rout: Codes/MomentsPlot.R Codes/plotStyle.R Codes/ErlangMom.r
 figs/DHRMoments.Rout:  Codes/MomentsPlot.R Codes/plotStyle.R Codes/DHRMom.rda
 	$(pipeR)
 figs/MomentsPlot.Rout: Codes/HR_MomentsPlot.R Codes/plotStyle.R figs/ErlangMoments.rda figs/DHRMoments.rda
+	$(pipeR)
+## Sim + Moments
+Codes/SIRsim.Rout: Codes/SIRsim.R Codes/params.rda Codes/RcStat.rda
+	$(pipeR)
+figs/StackSIRMoments.Rout: Codes/StackSIRMoments.R Codes/plotStyle.R figs/ExpMoments.rda Codes/SIRsim.rda
 	$(pipeR)
 
 ## Truncation
