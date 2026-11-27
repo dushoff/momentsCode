@@ -69,8 +69,8 @@ cPlot <- ( IBM_v1_results_rep |> filter(!(time == "over")) |>
 	+ ylab("Proportion")
 	+ geom_text(data = smrRes,
 	               aes(x = Inf, y = Inf,
-	                   label = sprintf("paste(R0==%s, ', ', n==%.0f, ', ',mu==%.2f,', ' ,kappa==%.2f)",
-	                                               beta, tally, mean_cases, kpa),
+	                   label = sprintf("paste(R0==%s, ', ',mu==%.2f,', ' ,kappa==%.2f)",
+	                                               beta, mean_cases, kpa),
 	                   vjust = 1.8 + 1.5 * (as.integer(as.factor(beta)) - 1)
 	               ),
 	               parse = TRUE,
