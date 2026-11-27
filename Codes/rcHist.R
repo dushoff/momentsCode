@@ -50,7 +50,9 @@ EpiRes<- IBM_pop |>
   status = factor(status,   levels = status_levels,
                   labels = status_labs
   ))
-smrRes <- EpiRes |> left_join(StatRes, by = c("status","beta","time"), keep = FALSE)
+smrRes <- EpiRes |> left_join(StatRes, 
+                              by = c("status","beta","time"),
+                              keep = FALSE) |> mutate(beta = as.character(beta))
 cPlot <- ( IBM_v1_results_rep |> filter(!(time == "over")) |>
              mutate(time = factor(time,
                                                       levels = peakLevels,
@@ -67,10 +69,9 @@ cPlot <- ( IBM_v1_results_rep |> filter(!(time == "over")) |>
 	+ ylab("Proportion")
 	+ geom_text(data = smrRes,
 	               aes(x = Inf, y = Inf,
-	                   label = sprintf("paste(n==%.0f, ', ',mu==%.2f,', ' ,kappa==%.2f)",
-	                                               tally, mean_cases, kpa),
-	                   vjust = 1.8 + 1.5 * (as.integer(beta) - 1)
-	                   , color = beta
+	                   label = sprintf("paste(R0==%s, ', ', n==%.0f, ', ',mu==%.2f,', ' ,kappa==%.2f)",
+	                                               beta, tally, mean_cases, kpa),
+	                   vjust = 1.8 + 1.5 * (as.integer(as.factor(beta)) - 1)
 	               ),
 	               parse = TRUE,
 	               inherit.aes = FALSE,
