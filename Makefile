@@ -61,9 +61,15 @@ Codes/SIRsim.Rout: Codes/SIRsim.R Codes/params.rda Codes/RcStat.rda
 	$(pipeR)
 figs/StackSIRMoments.Rout: Codes/StackSIRMoments.R Codes/plotStyle.R figs/ExpMoments.rda Codes/SIRsim.rda
 	$(pipeR)
-
+figs/Rcplot.Rout: Codes/PlotDist.R Codes/plotStyle.R Codes/SIRsim.rda
+	$(pipeR)
 ## Truncation
 figs/TruncPlotCombined.Rout: Codes/PlotTruncSeasonalAndNonSeasonal.R Codes/plotStyle.R slow/TruncSimNonSeasonal.rda slow/TruncSimSeasonal.rda
+	$(pipeR)
+### IBM for Rc distribution
+figs/rcHist.Rout: Codes/rcHist.R slow/IBM_for_histSim.rda Codes/params.rda
+	$(pipeR)
+slowtarget/IBM_for_histSim.Rout: Codes/IBM_for_histSim.R Codes/IBM_for_hist.rda Codes/params.rda Codes/RcStat.rda
 	$(pipeR)
 
 ######################################################################
