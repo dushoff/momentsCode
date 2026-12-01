@@ -77,7 +77,6 @@ slowtarget/IBM_for_histSim.Rout: Codes/IBM_for_histSim.R Codes/IBM_for_hist.rda 
 collaborators: tapangoel1994.invite mikeroswell.invite Aznlfr.invite
 future: sjbeckett.invite
 
-
 ### Makestuff
 
 Sources += Makefile
