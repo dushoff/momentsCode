@@ -46,7 +46,7 @@ kappaPlot<-(ggplot(res_mutated)
          #  + theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1))
 		+ labs( color = bquote(R[0])
 				, x = cohortXlabel
-        , y = bquote("Dispersion ("~kappa~")"))
+        , y = bquote("Dispersion ("*kappa*")"))
 	  + theme(legend.key.width = unit(1.5, "cm"))
 						
 )#
