@@ -25,7 +25,7 @@ update_geom_defaults("hline", list(
   ,linetype = "dotted"
 ))
 update_geom_defaults("point", list(
-  size = 1.5
+  size = 2.5
 ))
 scale_colour_discrete <- function(...) {
   ggplot2::scale_colour_viridis_d(option = "D", ...)
