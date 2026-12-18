@@ -19,16 +19,9 @@ comb2.int <- function(n, rep = FALSE){
   return(rbind(x,y))
 }
 IBM_hist<- function(setBeta, seed = 10, popSize = 1e4, tProb = 1
-                  ,tMax = 2e3, rel2peak, tpeak, setGamma = 1){
+                  ,tMax = 2e3,  setGamma = 1){
 set.seed(seed)
-df <- data.frame("num_case" = numeric(), "count" = numeric(),
-                 "time" = numeric(), status = character()
-                 )
-popdf <- data.frame("status" = character(),
-                    "tally" = numeric(),
-                 "tCur" = numeric(),
-                 "time" = character()
-)
+
 
 rateInds <-comb2.int(popSize)
 
@@ -77,21 +70,18 @@ states[p0]<- Istate
 tCur <- 0
 iTime[p0] <- tCur
 
-# keep track of cases per person and counts for each state
-caseTally <- rep(0, popSize)
+# who infected whom
+infector <- rep(NA, popSize)
 
 I <- sum(states == Istate)
 S <- sum(states == Sstate)
 
 # and Days
 dayz <- 1
-# half Days
-halfDayz <- 1
+
 ####
 # Think about if this gets params as inputs too.
-times2scan <- c(tpeak*rel2peak)
-print(times2scan)
-poll <- 1
+
 for(i in 1:nrow(contactOrder)){
   co <- contactOrder[i,]
 # a bunch of stuff I want to do for each row...
@@ -116,10 +106,10 @@ for(i in 1:nrow(contactOrder)){
         I <- I + 1
         S <- S - 1
         # count the win
-        caseTally[co[1:2][states[co[1:2]] == Istate]] <- caseTally[co[1:2][states[co[1:2]] == Istate]] + 1
-
         # record the infection time
         iTime[co[1:2][states[co[1:2]] == Sstate]] <- tCur
+        # update the infector of the newly infected
+        infector[co[1:2][states[co[1:2]] == Sstate]] <- co[1:2][states[co[1:2]] == Istate]
         # update the states
         states[co[1:2][states[co[1:2]] == Sstate]] <- Istate
     }
@@ -128,73 +118,23 @@ for(i in 1:nrow(contactOrder)){
   if(floor(tCur)>=dayz){
     dayz <- dayz + 1
   }
-# check if a new poll should be run  
-if(length(rel2peak) >=poll && tCur >= times2scan[[poll]] ){
-  print(tCur)
-  include_R_I <- states != Sstate
-  curState <- ifelse(states == Sstate, Sstate,
-                     ifelse(iTime+ recDelay <=tCur,
-                         Rstate,
-                         Istate))
-  nIstate <- sum(curState == Istate)
-  nRstate <- sum(curState == Rstate)
-  popdf <- rbind(popdf,
-                    data.frame(time = paste0(rel2peak[[poll]], "tpeak"),
-                               tCur = tCur,
-                               status = as.character(Rstate),
-                               tally = nRstate)
-                    , data.frame(time = paste0(rel2peak[[poll]], "tpeak"),
-                                 tCur = tCur,
-                                 status = as.character(Istate),
-                                 tally = nIstate)
-                 , data.frame(time = paste0(rel2peak[[poll]], "tpeak"),
-                              tCur = tCur,
-                              status = as.character(RorIstate),
-                              tally = nIstate + nRstate)
-                    )
-  separate_status <- as.data.frame(table(num_cases = caseTally[include_R_I]
-                      , status = curState[include_R_I])
-                      , responseName = "count"
-                      , stringsAsFactors = FALSE)
-  I_R_status <- as.data.frame(table(num_cases = caseTally[include_R_I])
-                                     , responseName = "count"
-                                     , stringsAsFactors = FALSE
-                                     )
-                               
-  if(nrow(I_R_status) > 0){
-    I_R_status$status <- RorIstate
-    separate_status <- subset(separate_status, count>0)
-   separate_status$status <- as.numeric(separate_status$status)
-  dfTemp <- rbind(separate_status, I_R_status)
-  dfTemp$num_cases <- as.numeric(dfTemp$num_cases)
-  dfTemp$time <- paste0(rel2peak[[poll]],"tpeak")
-  df <- rbind(df, dfTemp)
-  }
-  poll <- poll + 1
-}
+
+  
 
 
  if(S == 0 | I == 0){
-   cat(paste0("END!  day ", dayz
-              , "; contact # ", i
-              ,",  I = ", I
-              , ", S = " , S
-              , ", maxCases = ", max(caseTally)
-              , ", beta = ", setBeta
-              , "\n")
- )
-   
    break}
 }
-dfTemp <- as.data.frame(table(caseTally[states !=Sstate]))  
-names(dfTemp) <- c("num_cases", "count")
-dfTemp$time <- "over"
-dfTemp$status <- RorIstate
-dfTemp$num_cases <- as.numeric(as.character(dfTemp$num_cases))
-df <- rbind(df, dfTemp)
-df$beta <- setBeta
-popdf$beta <- setBeta
-return(list(df = df, popdf = popdf))
+df <- data.frame(index = 1:popSize,
+                 infector = infector,
+                 iTime = ifelse(states == Sstate, NA, iTime),
+                 rTime = ifelse(states == Sstate, NA, recDelay +iTime),
+                 beta = setBeta,
+                 seed = seed,
+                 outbreak = !all(is.na(infector))
+)
+
+return(list(df = df))
 }
 
 s_info <- sessionInfo()

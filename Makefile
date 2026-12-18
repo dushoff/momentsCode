@@ -66,12 +66,21 @@ figs/Rcplot.Rout: Codes/PlotDist.R Codes/plotStyle.R Codes/SIRsim.rda
 ## Truncation
 figs/TruncPlotCombined.Rout: Codes/PlotTruncSeasonalAndNonSeasonal.R Codes/plotStyle.R slow/TruncSimNonSeasonal.rda slow/TruncSimSeasonal.rda
 	$(pipeR)
-### IBM for Rc distribution
-figs/rcHist.Rout: Codes/rcHist.R slow/IBM_for_histSim.rda Codes/params.rda
-	$(pipeR)
-slowtarget/IBM_for_histSim.Rout: Codes/IBM_for_histSim.R Codes/IBM_for_hist.rda Codes/params.rda Codes/RcStat.rda
-	$(pipeR)
+### IBM for Rc distribution (Retired)
+## figs/rcHist.Rout: Codes/rcHist.R slow/IBM_for_histSim.rda Codes/params.rda
+##	$(pipeR)
+## slowtarget/IBM_for_histSim.Rout: Codes/IBM_for_histSim.R Codes/IBM_for_hist.rda Codes/params.rda Codes/RcStat.rda
+##	$(pipeR)
+
 ## Fig 3
+Codes/seedMaker.%.Rout: Codes/seedMaker.R
+	$(pipeR)
+IBM_for_histSim.%.Rout: Codes/IBM_for_histSim.R Codes/seedMaker.%.rda Codes/IBM_for_hist.rda Codes/params.rda  Codes/RcStat.rda
+	$(pipeR)
+slowtarget/IBM_Episummarized.Rout: Codes/IBM_Episummarized.R Codes/IBM_post_params.rda Codes/RcStat.rda Codes/params.rda
+	$(pipeR)
+slowtarget/IBM_summarized.Rout: Codes/IBM_summarized.R Codes/IBM_post_params.rda Codes/RcStat.rda Codes/params.rda
+	$(pipeR)
 IBMEpiPlot.Rout: Codes/IBMEpiPlot.R slow/IBM_Episummarized.rda
 	$(pipeR)
 SumPlot.Rout: Codes/SumPlot.R slow/IBM_summarized.rda
