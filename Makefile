@@ -71,7 +71,13 @@ figs/rcHist.Rout: Codes/rcHist.R slow/IBM_for_histSim.rda Codes/params.rda
 	$(pipeR)
 slowtarget/IBM_for_histSim.Rout: Codes/IBM_for_histSim.R Codes/IBM_for_hist.rda Codes/params.rda Codes/RcStat.rda
 	$(pipeR)
-
+## Fig 3
+IBMEpiPlot.Rout: Codes/IBMEpiPlot.R slow/IBM_Episummarized.rda
+	$(pipeR)
+SumPlot.Rout: Codes/SumPlot.R slow/IBM_summarized.rda
+	$(pipeR)
+IBMJointPlot.Rout: Codes/IBMJointPlot.R SumPlot.rda IBMEpiPlot.rda
+	$(pipeR)
 ######################################################################
 
 collaborators: tapangoel1994.invite mikeroswell.invite Aznlfr.invite
