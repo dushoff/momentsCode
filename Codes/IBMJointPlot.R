@@ -9,7 +9,7 @@ library(ggplot2); theme_set(theme_bw()
                              , axis.title.y = element_text(size = 10)
                              , axis.text = element_text(size = 6)
                              , legend.title = element_text(size = 8),
-                             legend.key.size = unit(0.1, "cm"),
+                             legend.key.size = unit(0.3, "cm"),
                              legend.text     = element_text(size = 13),
                              legend.margin   = margin(0, 0, 0, 0),
                              panel.grid = element_blank()
